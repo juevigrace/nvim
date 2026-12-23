@@ -181,10 +181,11 @@ return {
         },
       }
 
-      -- nixd is installed by Nix, so don't ask Mason to install it.
+      -- nixd is installed by Nix and rust-analyzer by rustup, so don't ask
+      -- Mason to install them.
       local ensure_installed = {}
       for name in pairs(servers) do
-        if name ~= "nixd" then
+        if name ~= "nixd" and name ~= "rust_analyzer" then
           table.insert(ensure_installed, name)
         end
       end
@@ -229,7 +230,7 @@ return {
 
       -- nvim-lspconfig v2: apply the per-server overrides above and enable
       -- each one. mason-lspconfig's automatic_enable covers anything Mason
-      -- installs; nixd comes from Nix and is enabled by this loop.
+      -- installs; nixd (Nix) and rust_analyzer (rustup) are enabled here.
       for name, server in pairs(servers) do
         vim.lsp.config(name, server)
         vim.lsp.enable(name)
